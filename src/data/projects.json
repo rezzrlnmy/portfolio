@@ -1,0 +1,31 @@
+[
+  {
+    "id": "hermes-agentic-gateway",
+    "index": "01 // REFERENCE STANDARD",
+    "title": "Hermes Agentic Gateway // Distributed State Engine",
+    "subtitle": "High-concurrency event synchronizer & autonomous agent gateway with low-memory footprint",
+    "category": "ai",
+    "featured": true,
+    "year": "2025 – 2026",
+    "summary": "Low-latency socket daemon and agentic execution layer engineered for real-time state synchronization, deterministic packet handling, and background agent orchestration.",
+    "role": "Lead Systems & Backend Engineer",
+    "impact": [
+      { "label": "P99 Network Tick", "value": "< 18ms" },
+      { "label": "Concurrent Sessions", "value": "5,000+" },
+      { "label": "Process Footprint", "value": "< 45MB" }
+    ],
+    "stack": ["Pawn / C Runtime", "Python", "Redis Streams", "WebSockets", "Docker", "Linux"],
+    "architectureDiagram": "[Client Inbound Traffic] ──(Raw TCP / WS)──> [Zero-Copy Event Demuxer]\n                                                    │\n                                     [Cryptographic Token Verification]\n                                                    │\n                          ┌─────────────────────────┴─────────────────────────┐\n                          ▼                                                   ▼\n              [Deterministic State Sync]                           [Asynchronous Agent Queue]\n              (Ring Buffer / Memory Pool)                          (Redis Streams / Background Workers)\n                          │                                                   │\n                          ▼                                                   ▼\n                [Fast-Path Broadcast]                              [LLM Agent Tool Execution Gate]",
+    "problem": "Traditional monolithic servers degrade heavily when handling simultaneous high-frequency client state updates alongside long-running, non-deterministic AI agent calls, leading to frame drops and memory bloat.",
+    "solution": "Decoupled real-time tick synchronization from heavy background agent workloads using an asynchronous event-driven worker topology. Memory is recycled via fixed buffer pools to prevent fragmentation.",
+    "highlights": [
+      "Engineered memory-pooled socket handler capable of maintaining stable 50-tick rates under 5,000 active sessions.",
+      "Built resilient background agent scheduler that offloads AI inference without blocking the core event loop.",
+      "Hardened packet ingress with cryptographic HMAC and Ed25519 token signatures to eliminate spoofing and replay attacks."
+    ],
+    "links": {
+      "github": "https://github.com/rezzylrn",
+      "demo": "https://t.me/gracxq"
+    }
+  }
+]
