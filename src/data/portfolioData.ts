@@ -87,7 +87,7 @@ export const PORTFOLIO_DATA = {
     website: "https://rln.web.id",
     metrics: [
       { label: "Tahun ngoding", value: "4+" },
-      { label: "Project selesai", value: "12" },
+      { label: "Project selesai", value: "2" },
       { label: "Bahasa dipakai", value: "6" },
       { label: "Studio", value: "RakyatId" },
     ],
