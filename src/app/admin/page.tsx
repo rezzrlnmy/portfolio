@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Project } from "@/data/portfolioData";
 import Link from "next/link";
 import {
-  Shield,
   Plus,
   Trash2,
   Edit3,
@@ -20,21 +19,17 @@ import { ProjectModal } from "@/components/ProjectModal";
 
 const EMPTY_PROJECT: Project = {
   id: "",
-  index: "02 / SYSTEM",
+  index: "01",
   title: "",
   subtitle: "",
   category: "ai",
   featured: false,
   year: "2026",
   summary: "",
-  role: "Backend & Systems Engineer",
-  impact: [
-    { label: "Tick Rate Latency", value: "< 20ms" },
-    { label: "Concurrent Sessions", value: "3,000+" },
-    { label: "Memory Overhead", value: "< 40MB" },
-  ],
-  stack: ["Python", "FastAPI", "Redis", "Docker"],
-  architectureDiagram: `[Client] ──> [Gateway] ──> [Worker Daemon]`,
+  role: "Developer",
+  impact: [],
+  stack: [],
+  architectureDiagram: "",
   problem: "",
   solution: "",
   highlights: [],
@@ -46,44 +41,28 @@ const EMPTY_PROJECT: Project = {
 };
 
 const REFERENCE_TEMPLATE: Project = {
-  id: "socket-message-broker",
-  index: "02 / SYSTEM",
-  title: "Real-time Socket Broker & Agent Router",
-  subtitle: "High-frequency packet demuxer with asynchronous Python worker queues",
-  category: "distributed",
-  featured: true,
+  id: "project-baru",
+  index: "07",
+  title: "Nama Project",
+  subtitle: "Deskripsi singkat satu baris",
+  category: "ai",
+  featured: false,
   year: "2026",
   summary:
-    "Low-overhead message broker synchronizing client state frames with background agent reasoning queues.",
-  role: "Backend Systems Architect",
-  impact: [
-    { label: "Dispatch Latency", value: "< 12ms" },
-    { label: "Peak Connections", value: "3,200 nodes" },
-    { label: "Memory Overhead", value: "< 32MB" },
-  ],
-  stack: ["Pawn / C Runtime", "Python", "Redis Streams", "WebSockets"],
-  architectureDiagram: `[Inbound Sockets] ──> [Raw Packet Demuxer]
-                             │
-               ┌─────────────┴─────────────┐
-               ▼                           ▼
-      [State Synchronizer]        [Task Queue Engine]
-      (Deterministic Loops)       (Redis Stream Workers)`,
-  problem:
-    "High-frequency socket telemetry throttles when background AI agent calls execute synchronously in the main thread.",
-  solution:
-    "Separated the socket tick-rate loop from the AI worker pool using asynchronous Redis ring buffers and non-blocking worker threads.",
-  highlights: [
-    "Zero packet drops recorded across peak load benchmarks.",
-    "Maintained deterministic 50 FPS tick rate under continuous socket traffic.",
-    "Cryptographic packet validation preventing unauthorized command injection.",
-  ],
+    "Penjelasan singkat satu-dua kalimat soal apa yang dibikin dan buat apa.",
+  role: "Developer",
+  impact: [],
+  stack: ["Node.js", "SQLite"],
+  architectureDiagram: "",
+  problem: "",
+  solution: "",
+  highlights: [],
   links: {
     github: "https://github.com/rezzylrn",
-    demo: "https://t.me/gracxq",
+    demo: "",
+    spec: "",
   },
-};
-
-export default function AdminPage() {
+};export default function AdminPage() {
   const [passwordInput, setPasswordInput] = useState<string>("");
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [authError, setAuthError] = useState<string>("");
@@ -102,11 +81,24 @@ export default function AdminPage() {
   // Preview modal
   const [previewProject, setPreviewProject] = useState<Project | null>(null);
 
-  // Check auth on load
-  useEffect(() => {
-    checkSession();
-  }, []);
+  const fetchProjects = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/projects");
+      const data = await res.json();
+      if (data.success) {
+        setProjects(data.projects);
+      } else {
+        setStatusMessage({ text: data.error || "Failed to load projects", type: "error" });
+      }
+    } catch {
+      setStatusMessage({ text: "Network error loading projects", type: "error" });
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  // Check auth on load
   const checkSession = async () => {
     try {
       const res = await fetch("/api/auth/check");
@@ -121,6 +113,12 @@ export default function AdminPage() {
       setIsAuthenticated(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    checkSession();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,32 +161,15 @@ export default function AdminPage() {
     }
   };
 
-  const fetchProjects = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/projects");
-      const data = await res.json();
-      if (data.success) {
-        setProjects(data.projects);
-      } else {
-        setStatusMessage({ text: data.error || "Failed to load projects", type: "error" });
-      }
-    } catch {
-      setStatusMessage({ text: "Network error loading projects", type: "error" });
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const openCreateForm = () => {
     const nextIdx = projects.length + 1;
     setEditingProject({
       ...EMPTY_PROJECT,
       id: `project-${Date.now().toString().slice(-4)}`,
-      index: `0${nextIdx} / SYSTEM`,
+      index: String(nextIdx).padStart(2, "0"),
     });
-    setRawStackInput("Python, FastAPI, Redis, Docker");
-    setRawHighlightsInput("High-performance daemon\nSub-20ms response\nDeterministic execution");
+    setRawStackInput("");
+    setRawHighlightsInput("");
     setIsFormOpen(true);
   };
 
@@ -261,8 +242,8 @@ export default function AdminPage() {
     const nextIdx = projects.length + 1;
     setEditingProject({
       ...REFERENCE_TEMPLATE,
-      id: `system-node-${Date.now().toString().slice(-4)}`,
-      index: `0${nextIdx} / SYSTEM`,
+      id: `project-${Date.now().toString().slice(-4)}`,
+      index: String(nextIdx).padStart(2, "0"),
     });
     setRawStackInput(REFERENCE_TEMPLATE.stack.join(", "));
     setRawHighlightsInput(REFERENCE_TEMPLATE.highlights.join("\n"));
@@ -346,7 +327,7 @@ export default function AdminPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-white/[0.06]">
           <div>
             <div className="text-xs text-zinc-400 font-mono mb-1">
-              Gracious • Portfolio Management
+              rezz • Manajemen Portfolio
             </div>
             <h1 className="text-2xl font-medium tracking-tight text-white">
               Projects & Case Studies
@@ -494,10 +475,10 @@ export default function AdminPage() {
             <span>Format Standar Project yang Bagus</span>
           </div>
           <p className="leading-relaxed">
-            • <strong>Judul & Subtitle:</strong> Singkat dan jelas (contoh: <em>&ldquo;Hermes Socket Gateway — Real-time event broker&rdquo;</em>).
+            • <strong>Judul & Subtitle:</strong> Singkat dan jelas (contoh: <em>&ldquo;gapk — bahasa deklaratif untuk UI mobile&rdquo;</em>).
           </p>
           <p className="leading-relaxed">
-            • <strong>Metrik Konkret:</strong> Tulis 2–3 angka performa (contoh: <em>&ldquo;Latency: &lt; 20ms&rdquo;</em>, <em>&ldquo;Concurrency: 5,000 nodes&rdquo;</em>).
+            • <strong>Metrik Konkret:</strong> Tulis 2–3 angka performa (contoh: <em>&ldquo;Model 3D: 13&rdquo;</em>, <em>&ldquo;Platform: Android&rdquo;</em>).
           </p>
           <p className="leading-relaxed">
             • <strong>Diagram Sederhana:</strong> Tampilkan alur singkat <code>[Client] ──&gt; [Gateway] ──&gt; [Service]</code>.
@@ -562,7 +543,7 @@ export default function AdminPage() {
                     value={editingProject.index}
                     onChange={(e) => setEditingProject({ ...editingProject, index: e.target.value })}
                     className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:border-zinc-600 focus:outline-none"
-                    placeholder="02 / SYSTEM"
+                    placeholder="01"
                   />
                 </div>
 
@@ -578,9 +559,9 @@ export default function AdminPage() {
                     }
                     className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:border-zinc-600 focus:outline-none"
                   >
-                    <option value="ai">AI & Machine Learning</option>
-                    <option value="distributed">Systems & Sockets</option>
-                    <option value="infra">Infrastructure</option>
+                    <option value="ai">Web & Tools</option>
+                    <option value="distributed">Game</option>
+                    <option value="infra">Lainnya</option>
                   </select>
                 </div>
               </div>
@@ -594,7 +575,7 @@ export default function AdminPage() {
                   value={editingProject.title}
                   onChange={(e) => setEditingProject({ ...editingProject, title: e.target.value })}
                   className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:border-zinc-600 focus:outline-none"
-                  placeholder="Hermes Agentic Gateway — Distributed State Engine"
+                  placeholder="Nama Project — deskripsi singkat"
                 />
               </div>
 

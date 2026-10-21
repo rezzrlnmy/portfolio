@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { Project, ProjectImpact, ProjectLinks } from "@/data/portfolioData";
+import { Project, ProjectImpact } from "@/data/portfolioData";
 
 function getEnvConfig(): { sessionSecret: string; adminPassword: string } {
   const sessionSecret = process.env.SESSION_SECRET;

@@ -82,7 +82,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         </div>
 
         <div className="inline-flex items-center gap-1 text-xs text-zinc-700 dark:text-zinc-300 group-hover:translate-x-0.5 transition-transform font-medium">
-          <span>Read case study</span>
+          <span>Lihat detail</span>
           <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
         </div>
       </div>

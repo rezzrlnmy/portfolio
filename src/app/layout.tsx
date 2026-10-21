@@ -19,25 +19,26 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Gracious — Backend & AI Systems Engineer",
+  title: "Reja Irawan Alam Syah (rezz) — Developer & Founder",
   description:
-    "Backend & AI Systems Engineer specializing in low-latency event runtimes, memory primitives, and AI-accelerated systems synthesis.",
+    "Portfolio Reja Irawan Alam Syah: developer JavaScript, Python, C++, PAWN; game Godot; founder DarkSecretNetwork dan RakyatId.",
   keywords: [
-    "Backend Engineer",
-    "AI Systems Engineer",
-    "Pawn Runtime",
-    "Socket Networking",
-    "Distributed Systems",
-    "LLM Orchestration",
-    "Python",
-    "FastAPI",
-    "Redis",
+    "Reja Irawan Alam Syah",
+    "rezz",
+    "rezzylrn",
+    "RakyatId",
+    "DarkSecretNetwork",
+    "Godot",
+    "gapk",
+    "Next.js",
+    "Node.js",
+    "Game Developer",
   ],
-  authors: [{ name: "Gracious" }],
+  authors: [{ name: "Reja Irawan Alam Syah" }],
   openGraph: {
-    title: "Gracious — Backend & AI Systems Engineer",
+    title: "Reja Irawan Alam Syah (rezz) — Developer & Founder",
     description:
-      "Deterministic event runtimes, socket state synchronization, and AI-accelerated systems synthesis.",
+      "Developer JavaScript, Python, C++, PAWN dan Godot. Founder DarkSecretNetwork dan studio game RakyatId.",
     type: "website",
   },
 };
@@ -49,7 +50,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} dark antialiased`}
       suppressHydrationWarning
     >

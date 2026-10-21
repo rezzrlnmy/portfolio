@@ -1,0 +1,5 @@
+
+# build & local
+.next/
+node_modules/
+*.tsbuildinfo

@@ -9,13 +9,13 @@ export function ExperienceTimeline() {
         {/* Section Header */}
         <div className="mb-12">
           <div className="font-mono text-xs text-zinc-400 dark:text-zinc-500 mb-2">
-            04 / Background
+            03 / Pengalaman
           </div>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-            Experience & Milestones
+            Pengalaman
           </h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1 max-w-xl">
-            Selected engineering contracts, client projects, and autonomous systems buildouts.
+            Apa yang dikerjakan dan di mana.
           </p>
         </div>
 
