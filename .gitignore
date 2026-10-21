@@ -1,5 +1,7 @@
-
 # build & local
 .next/
 node_modules/
 *.tsbuildinfo
+
+# secrets
+.env*
