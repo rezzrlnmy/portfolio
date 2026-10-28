@@ -3,13 +3,18 @@
 import { useState } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { Mail, Check, Copy, ArrowUpRight } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
   const { profile } = PORTFOLIO_DATA;
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(profile.email);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+    } catch {
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -22,9 +27,10 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="py-20 md:py-24">
-      <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
+    <section id="contact" className="scroll-mt-20 py-16 md:py-24">
+      <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-10 lg:px-16 xl:px-20">
         {/* Header Section */}
+        <Reveal>
         <div className="mb-12">
           <div className="font-mono text-xs text-zinc-400 dark:text-zinc-500 mb-2">
             04 / Kontak
@@ -36,9 +42,11 @@ export function ContactSection() {
             Kalau ada project, kerja sama, atau sekadar mau ngobrol soal teknologi.
           </p>
         </div>
+        </Reveal>
 
         {/* Kontak */}
-        <div className="p-7 sm:p-10 rounded-2xl border border-zinc-200/70 dark:border-white/[0.06] bg-zinc-50/50 dark:bg-white/[0.02]">
+        <Reveal>
+        <div className="p-6 sm:p-10 rounded-2xl border border-zinc-200/70 bg-white shadow-sm dark:border-white/[0.06] dark:bg-white/[0.02] dark:shadow-none">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Kiri */}
             <div className="lg:col-span-7 space-y-5">
@@ -100,9 +108,9 @@ export function ContactSection() {
               </div>
 
               {/* Link */}
-              <div className="pt-4 border-t border-zinc-100 dark:border-white/[0.05] flex items-center justify-between text-xs">
+              <div className="pt-4 border-t border-zinc-100 dark:border-white/[0.05] flex flex-wrap items-center justify-between gap-3 text-xs">
                 <span className="text-zinc-400">Lainnya:</span>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   {links.map((link) => (
                     <a
                       key={link.label}
@@ -120,6 +128,7 @@ export function ContactSection() {
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

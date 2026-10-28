@@ -14,16 +14,18 @@ export interface Project {
   index: string;
   title: string;
   subtitle: string;
-  category: "ai" | "distributed" | "infra";
+  category: "web" | "game" | "mobile" | "tools";
   featured: boolean;
   year: string;
   summary: string;
   role: string;
+  /** Status jujur, mis. "Aktif dikembangkan". Kosong = tidak ditampilkan. */
+  status?: string;
   impact: ProjectImpact[];
   stack: string[];
   architectureDiagram?: string;
-  problem: string;
-  solution: string;
+  problem?: string;
+  solution?: string;
   highlights: string[];
   links: ProjectLinks;
 }
@@ -39,15 +41,6 @@ export interface Experience {
   technologies: string[];
 }
 
-export interface Philosophy {
-  id: string;
-  index: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  axiom: string;
-}
-
 export interface TechnicalSkillGroup {
   category: string;
   description: string;
@@ -58,24 +51,13 @@ export interface TechnicalSkillGroup {
   }[];
 }
 
-export interface TechnicalNote {
-  id: string;
-  title: string;
-  date: string;
-  readTime: string;
-  category: string;
-  summary: string;
-  keyTakeaway: string;
-  content: string[];
-}
-
 export const PORTFOLIO_DATA = {
   profile: {
     name: "Reja Irawan Alam Syah",
     shortName: "rezz",
     title: "Developer & Founder",
     descriptor:
-      "Suka bikin aplikasi, game, dan tools — dari bahasa pemrograman sendiri sampai game horror",
+      "Suka bikin aplikasi, game, dan tools — dari bahasa pemrograman sendiri sampai AI yang jalan offline di HP",
     availability: "Terbuka buat kolaborasi project",
     statusBadge: "TERBUKA UNTUK KOLABORASI",
     timezone: "Asia/Jakarta (WIB)",
@@ -87,12 +69,12 @@ export const PORTFOLIO_DATA = {
     website: "https://rln.web.id",
     metrics: [
       { label: "Tahun ngoding", value: "4+" },
-      { label: "Project selesai", value: "9" },
-      { label: "Bahasa dipakai", value: "6" },
+      { label: "Project ditampilkan", value: "11" },
+      { label: "Bahasa dipakai", value: "7" },
       { label: "Studio", value: "RakyatId" },
     ],
     manifesto:
-      "Siswa SMK kimia farmasi yang lebih banyak ngoding daripada ngoperasiin lab. Bikin game dengan Godot, tools dengan Node.js dan Python, main-main dengan C/C++, sampai bikin bahasa pemrograman sendiri. Founder DarkSecretNetwork (jasa IT) dan studio game RakyatId.",
+      "Siswa SMK kimia farmasi yang lebih banyak ngoding daripada ngoperasiin lab. Bikin game dengan Godot, tools dengan Node.js, Python, dan Go, sampai bikin bahasa pemrograman sendiri. Sekarang lagi fokus ke AI offline di Android dan panel manajemen server. Founder DarkSecretNetwork (jasa IT) dan studio game RakyatId.",
   },
 
   skills: [
@@ -101,8 +83,9 @@ export const PORTFOLIO_DATA = {
       description:
         "Bahasa pemrograman yang dipakai sehari-hari untuk project pribadi.",
       items: [
-        { name: "JavaScript / Node.js", level: "Advanced", note: "Express.js, bot Discord, tooling, backend REST" },
+        { name: "JavaScript / TypeScript", level: "Advanced", note: "Node.js, Express.js, bot Discord, backend REST" },
         { name: "Python", level: "Production", note: "Otomasi, scraping, script server, tooling harian" },
+        { name: "Go", level: "Production", note: "Compiler gapk, backend GarudaPanel" },
         { name: "C / C++", level: "Production", note: "Optimasi native Android, low-level programming" },
         { name: "PAWN", level: "Advanced", note: "Scripting game server SA-MP / open.mp" },
         { name: "GDScript", level: "Production", note: "Game 2D & 3D dengan Godot 4" },
@@ -114,54 +97,40 @@ export const PORTFOLIO_DATA = {
         "Bikin game dan aplikasi mobile, dari prototipe sampai jadi APK.",
       items: [
         { name: "Godot 4", level: "Advanced", note: "Game horror 3D, fighting 2D, eksperimen 3D" },
-        { name: "Android Native", level: "Production", note: "Build APK manual, launcher native, modding" },
-        { name: "Flutter", level: "Core", note: "Target output compiler gapk" },
-        { name: "C++ / NDK", level: "Core", note: "Optimasi native, SA-MP Mobile Launcher" },
+        { name: "Android Native", level: "Production", note: "Build APK manual (aapt2, d8, apksigner), ML Kit" },
+        { name: "Flutter & Kotlin Compose", level: "Core", note: "Target output compiler gapk" },
+        { name: "On-device AI", level: "Core", note: "TTS sherpa-onnx, model GGUF via llama.cpp" },
       ],
     },
     {
       category: "Web & Backend",
       description: "Backend sederhana yang jalan dengan baik dan murah di-hosting.",
       items: [
-        { name: "Express.js", level: "Advanced", note: "REST API, toko online, panel admin" },
+        { name: "Express.js", level: "Advanced", note: "REST API, toko online, backend portal belajar" },
+        { name: "Next.js & React", level: "Production", note: "Website portfolio, portal belajar, situs gapk" },
         { name: "SQLite / better-sqlite3", level: "Production", note: "Database lokal untuk app kecil-menengah" },
-        { name: "Next.js", level: "Production", note: "Website portfolio dan portal belajar" },
-        { name: "Linux", level: "Advanced", note: "Server management, scripting, deployment" },
+        { name: "Linux & Deployment", level: "Advanced", note: "Server management, scripting, deploy Vercel" },
+        { name: "PHP & HTMX", level: "Core", note: "Frontend server-rendered GarudaPanel" },
       ],
     },
   ] as TechnicalSkillGroup[],
 
-  philosophies: [
-    {
-      id: "simple-first",
-      index: "01",
-      title: "Simple dulu",
-      subtitle: "Fitur minimal yang jalan lebih baik dari yang banyak tapi setengah jadi.",
-      description:
-        "Lebih baik sedikit fitur tapi benar-benar jalan, daripada banyak fitur tapi semua ngambang.",
-      axiom: "Selesaikan yang kecil dengan benar sebelum menambah yang baru.",
-    },
-    {
-      id: "learn-by-building",
-      index: "02",
-      title: "Belajar dengan bikin",
-      subtitle: "Nonton tutorial nggak cukup — harus ada project nyata.",
-      description:
-        "Setiap skill dipelajari lewat project nyata: mau paham compiler? Bikin bahasa sendiri. Mau paham game 3D? Bikin game horror.",
-      axiom: "Project jalan adalah bukti belajar.",
-    },
-    {
-      id: "ship-it",
-      index: "03",
-      title: "Yang penting rilis",
-      subtitle: "Software yang nggak dirilis cuma jadi ide.",
-      description:
-        "Project yang dikerjakan sampai bisa dipakai orang lebih berharga daripada yang sempurna tapi nggak pernah keluar dari lokal.",
-      axiom: "Rilis dulu, sempurnakan kemudian.",
-    },
-  ] as Philosophy[],
-
   experience: [
+    {
+      period: "2025 - Sekarang",
+      role: "Independent Developer",
+      organization: "gapk · Rlnova · GarudaPanel",
+      type: "Project pribadi",
+      location: "Indonesia",
+      description:
+        "Project-project utama yang dikerjakan sendiri: bahasa pemrograman, AI offline, dan panel manajemen server.",
+      accomplishments: [
+        "gapk v0.3.0 — bahasa deklaratif ala-Go, repo publik (MIT), situs live",
+        "Rlnova — aplikasi AI offline untuk Android (TTS + model GGUF)",
+        "GarudaPanel — panel manajemen server: backend Go, frontend PHP",
+      ],
+      technologies: ["Go", "Kotlin", "PHP", "Next.js", "llama.cpp"],
+    },
     {
       period: "2024 - Sekarang",
       role: "Founder",
@@ -189,8 +158,9 @@ export const PORTFOLIO_DATA = {
         "SEPI / PULANG — horror 3D first-person untuk Android",
         "Teror Malam — game horror 3D ala Slender",
         "Konoha Fighter — game fighting 2D",
+        "Fix download SA-MP Mobile Launcher: foreground service + resume (Build v29)",
       ],
-      technologies: ["Godot 4", "GDScript", "Android"],
+      technologies: ["Godot 4", "GDScript", "Android", "C++"],
     },
     {
       period: "2023 - Sekarang",
@@ -203,42 +173,9 @@ export const PORTFOLIO_DATA = {
       accomplishments: [
         "Belajar programming otodidak sejak SMP",
         "Bikin bahasa pemrograman sendiri (gapk)",
-        "Gabungkan ilmu sekolah dengan programming lewat project SmartMedika",
+        "Gabungkan ilmu sekolah dengan programming lewat SmartMedika dan Anatomi Explode",
       ],
-      technologies: ["JavaScript", "Python", "C", "C++", "PAWN", "Flutter"],
+      technologies: ["JavaScript", "Python", "Go", "C", "C++", "PAWN"],
     },
   ] as Experience[],
-
-  technicalNotes: [
-    {
-      id: "note-gapk",
-      title: "Kenapa bikin bahasa pemrograman sendiri",
-      date: "2026",
-      readTime: "2 mnt",
-      category: "gapk",
-      summary:
-        "Proses di balik gapk: bahasa deklaratif ala-Go yang compile jadi aplikasi mobile.",
-      keyTakeaway:
-        "Bikin compiler itu nggak sesulit kelihatannya kalau mulai dari transpiler — target Flutter dulu, baru Kotlin.",
-      content: [
-        "Buat gapk, pendekatannya transpiler: parse file .gapk, hasilkan kode Flutter atau Kotlin Compose, lalu biarkan toolchain yang ada yang build jadi APK.",
-        "Hasilnya: nggak perlu belajar Dart atau Kotlin buat bikin UI mobile sederhana, tapi hasil akhirnya tetap aplikasi native.",
-      ],
-    },
-    {
-      id: "note-automated-apk",
-      title: "Build APK tanpa Android Studio",
-      date: "2025",
-      readTime: "2 mnt",
-      category: "Android",
-      summary:
-        "Bikin APK langsung dari terminal atau server tanpa Android Studio, pakai aapt2, d8, apksigner.",
-      keyTakeaway:
-        "aapt2 + d8 + apksigner cukup untuk build APK full — gradle cuma convenience, bukan keharusan.",
-      content: [
-        "Toolchain dasar Android build system bisa dipanggil manual: aapt2 untuk resource dan link, d8 untuk dex, apksigner untuk signing.",
-        "Cara ini bikin build bisa jalan di server murah atau VM, tanpa IDE, dan bisa di-automasi penuh.",
-      ],
-    },
-  ] as TechnicalNote[],
 };

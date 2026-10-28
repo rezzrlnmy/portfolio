@@ -51,12 +51,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const safeSpec = safeUrl(project.links?.spec);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6 md:p-10">
       {/* Backdrop */}
       <div className="fixed inset-0" onClick={onClose} />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 shadow-2xl p-6 sm:p-8 z-10">
+      <div className="modal-in relative z-10 max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-2xl sm:rounded-2xl sm:p-8 dark:border-white/[0.08] dark:bg-zinc-950 dark:text-zinc-100">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 pb-6 border-b border-zinc-100 dark:border-white/[0.06]">
           <div>

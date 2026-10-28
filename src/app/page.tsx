@@ -5,15 +5,16 @@ import { ProjectSection } from "@/components/ProjectSection";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
-import { getProjects } from "@/lib/projects";
+import type { Project } from "@/data/portfolioData";
+import projectsData from "@/data/projects.json";
 
-export const dynamic = "force-dynamic";
+// Situs statis: daftar project dibaca dari projects.json saat build.
+// Tidak ada admin panel dan tidak ada API — edit file JSON-nya saja.
+const projects = projectsData as Project[];
 
-export default async function Home() {
-  const projects = await getProjects();
-
+export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors">
+    <div className="flex min-h-screen flex-col bg-white text-zinc-900 transition-colors dark:bg-zinc-950 dark:text-zinc-100">
       <Header />
       <main className="flex-1">
         <Hero />

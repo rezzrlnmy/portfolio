@@ -1,77 +1,82 @@
 "use client";
 
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
+import { Reveal } from "./Reveal";
 
 export function ExperienceTimeline() {
   return (
-    <section id="experience" className="py-20 md:py-24 border-b border-zinc-200/60 dark:border-white/[0.05]">
-      <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
+    <section
+      id="experience"
+      className="scroll-mt-20 border-b border-zinc-200/60 py-16 md:py-24 dark:border-white/[0.05]"
+    >
+      <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-10 lg:px-16 xl:px-20">
         {/* Section Header */}
-        <div className="mb-12">
-          <div className="font-mono text-xs text-zinc-400 dark:text-zinc-500 mb-2">
-            03 / Pengalaman
+        <Reveal>
+          <div className="mb-10 md:mb-12">
+            <div className="mb-2 font-mono text-xs text-zinc-400 dark:text-zinc-500">
+              03 / Pengalaman
+            </div>
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
+              Pengalaman
+            </h2>
+            <p className="mt-1 max-w-xl text-sm text-zinc-500 dark:text-zinc-400">
+              Apa yang dikerjakan dan di mana.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-            Pengalaman
-          </h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1 max-w-xl">
-            Apa yang dikerjakan dan di mana.
-          </p>
-        </div>
+        </Reveal>
 
         {/* Timeline Items */}
         <div className="space-y-10">
           {PORTFOLIO_DATA.experience.map((exp, idx) => (
-            <div
-              key={idx}
-              className="relative pl-6 sm:pl-8 border-l border-zinc-200 dark:border-white/[0.08] space-y-3"
-            >
-              {/* Timeline marker */}
-              <div className="absolute -left-[4.5px] top-1.5 w-2 h-2 rounded-full bg-zinc-900 dark:bg-zinc-100 ring-3 ring-zinc-50 dark:ring-zinc-950" />
+            <Reveal key={`${exp.organization}-${idx}`} delay={Math.min(idx, 3) * 60}>
+              <div className="relative space-y-3 border-l border-zinc-200 pl-6 sm:pl-8 dark:border-white/[0.08]">
+                {/* Timeline marker */}
+                <div className="absolute top-1.5 -left-[4.5px] h-2 w-2 rounded-full bg-zinc-900 ring-4 ring-white dark:bg-zinc-100 dark:ring-zinc-950" />
 
-              {/* Header */}
-              <div>
-                <div className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-                  {exp.period} • {exp.type}
+                {/* Header */}
+                <div>
+                  <div className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
+                    {exp.period} • {exp.type}
+                  </div>
+                  <h3 className="mt-0.5 text-lg font-medium text-zinc-900 dark:text-zinc-100">
+                    {exp.role}
+                  </h3>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                    {exp.organization} — {exp.location}
+                  </div>
                 </div>
-                <h3 className="text-lg font-medium text-zinc-900 dark:text-zinc-100 mt-0.5">
-                  {exp.role}
-                </h3>
-                <div className="text-xs text-zinc-500 dark:text-zinc-400">
-                  {exp.organization} — {exp.location}
+
+                {/* Description */}
+                <p className="max-w-2xl text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+                  {exp.description}
+                </p>
+
+                {/* Accomplishments */}
+                <ul className="max-w-2xl space-y-1.5">
+                  {exp.accomplishments.map((acc) => (
+                    <li
+                      key={acc}
+                      className="flex items-start gap-2 text-xs text-zinc-500 dark:text-zinc-400"
+                    >
+                      <span className="mt-0.5 text-zinc-400">•</span>
+                      <span>{acc}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Tech chips */}
+                <div className="flex flex-wrap gap-1.5 pt-1.5">
+                  {exp.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded border border-zinc-200/80 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-500 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-zinc-400"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
-
-              {/* Description */}
-              <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
-                {exp.description}
-              </p>
-
-              {/* Accomplishments */}
-              <ul className="space-y-1.5 max-w-2xl">
-                {exp.accomplishments.map((acc, aIdx) => (
-                  <li
-                    key={aIdx}
-                    className="text-xs text-zinc-500 dark:text-zinc-400 flex items-start gap-2"
-                  >
-                    <span className="text-zinc-400 mt-0.5">•</span>
-                    <span>{acc}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Tech chips */}
-              <div className="flex flex-wrap gap-1.5 pt-1.5">
-                {exp.technologies.map((tech, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="px-2 py-0.5 rounded text-[11px] font-mono border border-zinc-200/80 dark:border-white/[0.06] bg-zinc-50 dark:bg-white/[0.02] text-zinc-500 dark:text-zinc-400"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

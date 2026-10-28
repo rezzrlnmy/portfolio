@@ -1,220 +1,282 @@
 [
   {
-    "id": "gapk",
-    "index": "01",
-    "title": "gapk",
-    "subtitle": "Bahasa deklaratif ala-Go untuk UI mobile",
-    "category": "ai",
+    "category": "tools",
     "featured": true,
-    "year": "2025 - 2026",
-    "summary": "Bahasa buatan sendiri: tulis UI deklaratif di file .gapk, compiler-nya transpile ke Flutter atau Kotlin Compose, hasil akhirnya APK.",
-    "role": "Creator",
+    "highlights": [
+      "Transpiler .gapk ke Flutter dan Kotlin Compose",
+      "Validasi semantik dan 35 test otomatis",
+      "CLI, situs dokumentasi, dan landing page sendiri"
+    ],
+    "id": "gapk",
     "impact": [
       {
-        "label": "Target Output",
-        "value": "Flutter / Compose"
+        "label": "Referensi widget",
+        "value": "45 widget"
       },
       {
-        "label": "Hasil Akhir",
-        "value": "APK"
+        "label": "Versi",
+        "value": "v0.3.0"
       }
     ],
+    "index": "01",
+    "links": {
+      "demo": "https://gapk.vercel.app",
+      "github": "https://github.com/rezzylrn/gapk"
+    },
+    "role": "Creator",
     "stack": [
+      "Go",
       "Compiler Design",
       "Flutter",
       "Kotlin Compose"
     ],
-    "problem": "",
-    "solution": "",
-    "highlights": [],
-    "links": {
-      "demo": "https://gapk.vercel.app"
-    }
+    "subtitle": "Bahasa deklaratif ala-Go untuk UI mobile",
+    "summary": "Bahasa buatan sendiri: tulis UI deklaratif di file .gapk, compiler-nya transpile ke Flutter atau Kotlin Compose, hasil akhirnya APK. Repo publik, lisensi MIT.",
+    "title": "gapk",
+    "year": "2025 - 2026"
   },
   {
-    "id": "smartmedika-portal",
-    "index": "02",
-    "title": "SmartMedika Portal",
-    "subtitle": "Portal belajar Android untuk SMK kesehatan",
-    "category": "ai",
+    "category": "mobile",
     "featured": true,
-    "year": "2025 - 2026",
-    "summary": "Portal belajar berbasis Android untuk SMK jurusan kesehatan (farmasi). Materi dan latihan dibungkus aplikasi biar gampang diakses siswa.",
-    "role": "Developer",
-    "impact": [],
-    "stack": [
-      "Android",
-      "Backend API"
+    "highlights": [
+      "TTS offline dengan sherpa-onnx",
+      "Model Qwen2.5 1.5B dalam format GGUF via llama.cpp",
+      "Build native Android NDK, tanpa dependensi server"
     ],
-    "problem": "",
-    "solution": "",
-    "highlights": [],
+    "id": "rlnova",
+    "impact": [],
+    "index": "02",
+    "links": {
+      "github": "https://github.com/rezzylrn/rlnova"
+    },
+    "role": "Developer",
+    "stack": [
+      "Kotlin",
+      "Android",
+      "sherpa-onnx",
+      "llama.cpp"
+    ],
+    "status": "Aktif dikembangkan",
+    "subtitle": "Aplikasi AI offline untuk Android",
+    "summary": "Aplikasi AI yang jalan sepenuhnya offline di HP: chat dengan model lokal dan text-to-speech tanpa server.",
+    "title": "Rlnova",
+    "year": "2025 - 2026"
+  },
+  {
+    "category": "web",
+    "featured": true,
+    "highlights": [
+      "Backend API dan daemon dalam satu binary Go",
+      "Frontend server-rendered PHP + HTMX, tanpa framework JS berat",
+      "Milestone 1 sampai 5 selesai, MVP lengkap"
+    ],
+    "id": "garudapanel",
+    "impact": [],
+    "index": "03",
+    "links": {
+      "github": "https://github.com/rezzylrn/garudapanel"
+    },
+    "role": "Developer",
+    "stack": [
+      "Go",
+      "PHP",
+      "HTMX",
+      "SQLite"
+    ],
+    "status": "Aktif dikembangkan",
+    "subtitle": "Panel manajemen server",
+    "summary": "Panel buat ngatur server: backend Go, frontend PHP yang di-embed ke binary. Login, dashboard, detail server, dan admin.",
+    "title": "GarudaPanel",
+    "year": "2025 - 2026"
+  },
+  {
+    "category": "mobile",
+    "featured": true,
+    "highlights": [
+      "Konten diketik dan di-upload, bukan foto",
+      "Backend API live terpisah dari aplikasinya"
+    ],
+    "id": "smartmedika-portal",
+    "impact": [],
+    "index": "04",
     "links": {
       "demo": "https://drive.google.com/file/d/1EGUo0gJ6jChrbjBN5gdeUj17voqrh7Zb/view?usp=drivesdk"
-    }
+    },
+    "role": "Developer",
+    "stack": [
+      "Android",
+      "gapk",
+      "Backend API"
+    ],
+    "subtitle": "Portal belajar Android untuk SMK kesehatan",
+    "summary": "Portal belajar berbasis Android untuk SMK jurusan kesehatan (farmasi). Materi dan latihan dibungkus aplikasi biar gampang diakses siswa.",
+    "title": "SmartMedika Portal",
+    "year": "2025 - 2026"
   },
   {
-    "id": "dsn-store",
-    "index": "03",
-    "title": "DarkSecretNetwork Store",
-    "subtitle": "Toko online Express + SQLite",
-    "category": "distributed",
+    "category": "web",
     "featured": true,
-    "year": "2025 - 2026",
-    "summary": "Toko online buat produk DarkSecretNetwork (jasa IT). Backend Express dengan SQLite, render pakai EJS.",
-    "role": "Founder & Developer",
+    "highlights": [
+      "Checkout QRIS, transfer, dan e-wallet dengan nominal unik",
+      "Upload bukti bayar dan verifikasi manual"
+    ],
+    "id": "dsn-store",
     "impact": [],
+    "index": "05",
+    "links": {
+      "demo": "https://dsn-store.vercel.app"
+    },
+    "role": "Founder & Developer",
     "stack": [
       "Express.js",
       "better-sqlite3",
       "EJS",
       "Node.js"
     ],
-    "problem": "",
-    "solution": "",
-    "highlights": [],
-    "links": {
-      "demo": "https://dsn-store.vercel.app"
-    }
+    "subtitle": "Toko online Express + SQLite",
+    "summary": "Toko online buat produk DarkSecretNetwork (jasa IT). Backend Express dengan SQLite, render pakai EJS.",
+    "title": "DarkSecretNetwork Store",
+    "year": "2025 - 2026"
   },
   {
-    "id": "anatomi-explode",
-    "index": "04",
-    "title": "Anatomi Explode",
-    "subtitle": "Website edukasi anatomi 3D",
-    "category": "infra",
+    "category": "web",
     "featured": true,
-    "year": "2025 - 2026",
-    "summary": "Website edukasi anatomi 3D: 13 model GLB dengan viewer orbit/zoom plus kuis latihan. Belajar biologi jadi lebih interaktif.",
-    "role": "Developer",
+    "highlights": [
+      "Viewer orbit, zoom, dan exploded view per bagian tubuh",
+      "Kuis latihan per materi"
+    ],
+    "id": "anatomi-explode",
     "impact": [
       {
         "label": "Model 3D",
         "value": "13 GLB"
       }
     ],
+    "index": "06",
+    "links": {
+      "demo": "https://anatomi-explode.vercel.app"
+    },
+    "role": "Developer",
     "stack": [
       "Web",
       "Three.js",
       "GLB"
     ],
-    "problem": "",
-    "solution": "",
-    "highlights": [],
-    "links": {
-      "demo": "https://anatomi-explode.vercel.app"
-    }
+    "subtitle": "Website edukasi anatomi 3D",
+    "summary": "Website edukasi anatomi 3D: 13 model GLB dengan viewer orbit/zoom plus kuis latihan. Belajar biologi jadi lebih interaktif.",
+    "title": "Anatomi Explode",
+    "year": "2025 - 2026"
   },
   {
-    "id": "sepi-pulang",
-    "index": "05",
-    "title": "SEPI / PULANG",
-    "subtitle": "Game horror 3D first-person Android",
-    "category": "distributed",
+    "category": "game",
     "featured": true,
-    "year": "2025 - 2026",
-    "summary": "Game horror 3D first-person (Godot 4.7.2) untuk Android. Horor atmosfer tanpa jumpscare: tegang dari suasana dan suara.",
-    "role": "Developer",
+    "highlights": [
+      "Horor kesedihan tanpa jumpscare",
+      "3 babak, 5 Pecahan Memori, 3 ending"
+    ],
+    "id": "sepi-pulang",
     "impact": [],
+    "index": "07",
+    "links": {
+      "demo": "https://drive.google.com/file/d/1aXihP3pMvEXiC4VdNluwuYqL5zK_jdON/view?usp=drivesdk"
+    },
+    "role": "Developer",
     "stack": [
       "Godot 4.7.2",
       "Android",
       "3D"
     ],
-    "problem": "",
-    "solution": "",
-    "highlights": [],
-    "links": {
-      "demo": "https://drive.google.com/file/d/1aXihP3pMvEXiC4VdNluwuYqL5zK_jdON/view?usp=drivesdk"
-    }
+    "subtitle": "Game horror 3D first-person Android",
+    "summary": "Game horror 3D first-person (Godot 4.7.2) untuk Android. Horor atmosfer tanpa jumpscare: tegang dari suasana dan suara.",
+    "title": "SEPI / PULANG",
+    "year": "2025 - 2026"
   },
   {
-    "id": "samp-mobile-launcher",
-    "index": "06",
-    "title": "SA-MP Mobile Launcher",
-    "subtitle": "Launcher SA-MP Android 0.3.DL",
-    "category": "infra",
+    "category": "mobile",
     "featured": true,
-    "year": "2025 - 2026",
-    "summary": "Launcher buat main SA-MP 0.3.DL langsung dari Android, termasuk optimasi native C++ di sisi klien.",
-    "role": "Developer",
+    "highlights": [
+      "Foreground service untuk download di background",
+      "Resume download dan retry otomatis",
+      "Build v29"
+    ],
+    "id": "samp-mobile-launcher",
     "impact": [],
+    "index": "08",
+    "links": {
+      "github": "https://github.com/Kallzzxa/SA-MP-Mobile-Launcher"
+    },
+    "role": "Contributor",
     "stack": [
       "Android",
+      "Kotlin",
       "C++",
       "SA-MP"
     ],
-    "problem": "",
-    "solution": "",
-    "highlights": [],
-    "links": {
-      "github": "https://github.com/rezzylrn/samp-mobile-optimized"
-    }
+    "subtitle": "Launcher SA-MP Android 0.3.DL",
+    "summary": "Launcher buat main SA-MP 0.3.DL langsung dari Android. Perbaikan terbaru: download data game tetap jalan walau aplikasi ditutup, dengan resume otomatis.",
+    "title": "SA-MP Mobile Launcher",
+    "year": "2025 - 2026"
   },
   {
-    "id": "konoha-fighter",
-    "index": "07",
-    "title": "Konoha Fighter",
-    "subtitle": "Game fighting 2D (Godot)",
-    "category": "infra",
+    "category": "game",
     "featured": false,
-    "year": "2025 - 2026",
-    "summary": "Game fighting 2D bertema Konoha, dibuat dengan Godot.",
-    "role": "Developer",
+    "highlights": [],
+    "id": "konoha-fighter",
     "impact": [],
+    "index": "09",
+    "links": {
+      "demo": "https://drive.google.com/file/d/14L9V0dJCzlwGP9RIAYD8GZGs7D8a-uWS/view?usp=drivesdk"
+    },
+    "role": "Developer",
     "stack": [
       "Godot",
       "2D"
     ],
-    "problem": "",
-    "solution": "",
-    "highlights": [],
-    "links": {
-      "demo": "https://drive.google.com/file/d/14L9V0dJCzlwGP9RIAYD8GZGs7D8a-uWS/view?usp=drivesdk"
-    }
+    "subtitle": "Game fighting 2D (Godot)",
+    "summary": "Game fighting 2D bertema Konoha, dibuat dengan Godot. Setiap karakter punya ultimate unik, kontrol ala tombol PlayStation.",
+    "title": "Konoha Fighter",
+    "year": "2025 - 2026"
   },
   {
-    "id": "teror-malam",
-    "index": "08",
-    "title": "Teror Malam",
-    "subtitle": "Game horror 3D Android ala Slender",
-    "category": "infra",
+    "category": "game",
     "featured": false,
-    "year": "2025 - 2026",
-    "summary": "Game horror 3D untuk Android dengan mekanik ala Slender: kumpulkan item sambil dikejar.",
-    "role": "Developer",
+    "highlights": [],
+    "id": "teror-malam",
     "impact": [],
+    "index": "10",
+    "links": {
+      "demo": "https://drive.google.com/file/d/1CDfp-prxuK5RzGR8X4HFhVkoQk4OLxEM/view?usp=drivesdk"
+    },
+    "role": "Developer",
     "stack": [
       "Godot",
       "Android",
       "3D"
     ],
-    "problem": "",
-    "solution": "",
-    "highlights": [],
-    "links": {
-      "demo": "https://drive.google.com/file/d/1CDfp-prxuK5RzGR8X4HFhVkoQk4OLxEM/view?usp=drivesdk"
-    }
+    "subtitle": "Game horror 3D Android ala Slender",
+    "summary": "Game horror 3D untuk Android dengan mekanik ala Slender: kumpulkan item sambil dikejar.",
+    "title": "Teror Malam",
+    "year": "2025 - 2026"
   },
   {
-    "id": "channel-gracious",
-    "index": "09",
-    "title": "Channel YouTube Gracious!",
-    "subtitle": "Video horor dan misteri harian",
-    "category": "infra",
+    "category": "tools",
     "featured": false,
-    "year": "2025 - 2026",
-    "summary": "Channel YouTube yang unggah video horor dan misteri harian dalam format shorts.",
-    "role": "Creator",
-    "impact": [],
-    "stack": [
-      "YouTube"
-    ],
-    "problem": "",
-    "solution": "",
     "highlights": [],
+    "id": "channel-gracious",
+    "impact": [],
+    "index": "11",
     "links": {
       "demo": "https://www.youtube.com/@graciouss-910"
-    }
+    },
+    "role": "Creator",
+    "stack": [
+      "YouTube",
+      "Video",
+      "Otomasi"
+    ],
+    "subtitle": "Video horor dan misteri harian",
+    "summary": "Channel YouTube shorts horor dan misteri berbahasa Indonesia, produksi harian dengan pipeline otomatis. Format terbaru: VIRAL HARI INI, klip nyata dipadukan narasi dan analisis.",
+    "title": "Channel YouTube Gracious!",
+    "year": "2025 - 2026"
   }
 ]

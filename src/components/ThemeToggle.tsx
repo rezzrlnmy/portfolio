@@ -8,44 +8,44 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Sumber kebenaran = class di <html>, yang sudah diset script
+    // di layout sebelum paint pertama (termasuk pilihan tersimpan
+    // dan preferensi sistem). Jangan menebak dari state awal.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
-    const savedTheme = localStorage.getItem("rezz_theme") as "dark" | "light" | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.classList.toggle("dark", savedTheme === "dark");
-    } else {
-      document.documentElement.classList.add("dark");
-    }
+    setTheme(
+      document.documentElement.classList.contains("dark") ? "dark" : "light",
+    );
   }, []);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
     localStorage.setItem("rezz_theme", nextTheme);
-    if (nextTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+    document.documentElement.style.colorScheme = nextTheme;
   };
 
   if (!mounted) {
     return (
-      <div className="w-8 h-8 rounded-full border border-zinc-200 dark:border-white/[0.08]" />
+      <div
+        aria-hidden
+        className="h-8 w-8 rounded-full border border-zinc-300 bg-zinc-100 dark:border-white/10 dark:bg-white/[0.03]"
+      />
     );
   }
 
   return (
     <button
       onClick={toggleTheme}
-      aria-label="Toggle theme mode"
-      className="group relative flex items-center justify-center w-8 h-8 rounded-full border border-zinc-200 dark:border-white/[0.08] bg-zinc-100 dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50 hover:border-zinc-300 dark:hover:border-white/[0.16] transition-all cursor-pointer"
+      aria-label={theme === "dark" ? "Ubah ke mode terang" : "Ubah ke mode gelap"}
+      aria-pressed={theme === "light"}
+      className="group flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/20 dark:hover:text-zinc-50"
     >
       {theme === "dark" ? (
-        <Sun className="w-3.5 h-3.5 transition-transform group-hover:rotate-45" />
+        <Sun className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-45" />
       ) : (
-        <Moon className="w-3.5 h-3.5 transition-transform group-hover:-rotate-12" />
+        <Moon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-rotate-12" />
       )}
     </button>
   );
