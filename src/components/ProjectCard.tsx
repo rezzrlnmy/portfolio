@@ -10,7 +10,7 @@ interface ProjectCardProps {
 
 const CATEGORY_LABEL: Record<Project["category"], string> = {
   web: "Web & Backend",
-  game: "Game",
+  game: "Games",
   mobile: "Mobile & Android",
   tools: "Tools",
 };
@@ -29,7 +29,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       }}
       tabIndex={0}
       role="button"
-      aria-label={`Lihat detail ${project.title}`}
+      aria-label={`View details ${project.title}`}
       className="group relative flex h-full cursor-pointer flex-col justify-between rounded-xl border border-zinc-200/70 bg-white p-6 shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-md focus-visible:outline-2 sm:p-7 dark:border-white/[0.06] dark:bg-white/[0.02] dark:shadow-none dark:hover:border-white/[0.12] dark:hover:bg-white/[0.035] dark:hover:shadow-none"
     >
       <div>
@@ -110,7 +110,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         </div>
 
         <div className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-700 transition-transform duration-200 group-hover:translate-x-0.5 dark:text-zinc-300">
-          <span>Lihat detail</span>
+          <span>View details</span>
           <ArrowUpRight className="h-3.5 w-3.5 opacity-60 group-hover:opacity-100" />
         </div>
       </div>

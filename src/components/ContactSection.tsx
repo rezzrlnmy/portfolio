@@ -33,18 +33,18 @@ export function ContactSection() {
         <Reveal>
         <div className="mb-12">
           <div className="font-mono text-xs text-zinc-400 dark:text-zinc-500 mb-2">
-            04 / Kontak
+            04 / Contact
           </div>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-            Hubungi Saya
+            Contact Me
           </h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1 max-w-xl">
-            Kalau ada project, kerja sama, atau sekadar mau ngobrol soal teknologi.
+            If you have a project, a collaboration, or just want to talk about technology.
           </p>
         </div>
         </Reveal>
 
-        {/* Kontak */}
+        {/* Contact card */}
         <Reveal>
         <div className="p-6 sm:p-10 rounded-2xl border border-zinc-200/70 bg-white shadow-sm dark:border-white/[0.06] dark:bg-white/[0.02] dark:shadow-none">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -56,12 +56,11 @@ export function ContactSection() {
               </div>
 
               <h3 className="text-xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100">
-                Ada project atau mau kolaborasi?
+                Have a project or want to collaborate?
               </h3>
 
               <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                Paling cepat lewat email atau Telegram. Biasanya balas dalam
-                sehari.
+                Fastest via email or Telegram. I usually reply within a day.
               </p>
             </div>
 
@@ -75,7 +74,7 @@ export function ContactSection() {
                   {PORTFOLIO_DATA.profile.email}
                 </div>
                 <div className="text-xs text-zinc-400">
-                  Balasan biasanya dalam 24 jam.
+                  Replies usually within 24 hours.
                 </div>
               </div>
 
@@ -86,7 +85,7 @@ export function ContactSection() {
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-medium hover:opacity-90 transition-opacity"
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>Kirim Email</span>
+                  <span>Send Email</span>
                 </a>
 
                 <button
@@ -96,12 +95,12 @@ export function ContactSection() {
                   {copied ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-emerald-500" />
-                      <span className="text-emerald-500 font-medium">Email dicopy</span>
+                      <span className="text-emerald-500 font-medium">Email copied</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5 opacity-50" />
-                      <span>Copy Alamat Email</span>
+                      <span>Copy Email Address</span>
                     </>
                   )}
                 </button>
@@ -109,7 +108,7 @@ export function ContactSection() {
 
               {/* Link */}
               <div className="pt-4 border-t border-zinc-100 dark:border-white/[0.05] flex flex-wrap items-center justify-between gap-3 text-xs">
-                <span className="text-zinc-400">Lainnya:</span>
+                <span className="text-zinc-400">More:</span>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   {links.map((link) => (
                     <a

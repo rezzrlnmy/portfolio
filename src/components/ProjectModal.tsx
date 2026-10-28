@@ -78,7 +78,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
-            aria-label="Tutup modal"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
@@ -108,7 +108,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           {project.problem && (
             <div>
               <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">
-                Tantangan
+                Challenge
               </h3>
               <p className="text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-white/[0.015] p-4 rounded-xl border border-zinc-100 dark:border-white/[0.05] leading-relaxed">
                 {project.problem}
@@ -119,7 +119,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           {project.solution && (
             <div>
               <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">
-                Arsitektur & Implementasi
+                Architecture & Implementation
               </h3>
               <p className="text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-white/[0.015] p-4 rounded-xl border border-zinc-100 dark:border-white/[0.05] leading-relaxed">
                 {project.solution}
@@ -132,7 +132,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-                  Diagram Alur
+                  Flow Diagram
                 </h3>
                 <button
                   onClick={copyDiagram}
@@ -161,7 +161,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           {project.highlights.length > 0 && (
             <div>
               <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2.5">
-                Poin Penting
+                Key Points
               </h3>
               <ul className="space-y-2">
                 {project.highlights.map((highlight, idx) => (
@@ -181,7 +181,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           {project.stack.length > 0 && (
             <div>
               <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2.5">
-                Teknologi
+                Technologies
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {project.stack.map((item, idx) => (
@@ -208,7 +208,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-zinc-200 dark:border-white/[0.08] text-xs text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
               >
                 <GithubIcon className="w-3.5 h-3.5" />
-                <span>Repo GitHub</span>
+                <span>GitHub Repo</span>
                 <ArrowUpRight className="w-3 h-3 opacity-60" />
               </a>
             )}
@@ -221,7 +221,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-medium hover:opacity-90 transition-opacity"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Buka Project</span>
+                <span>Open Project</span>
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
               </a>
             )}
@@ -234,7 +234,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 text-xs transition-colors"
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Spesifikasi</span>
+                <span>Specification</span>
               </a>
             )}
           </div>
@@ -243,7 +243,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             onClick={onClose}
             className="text-xs text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors cursor-pointer"
           >
-            Tutup (Esc)
+            Close (Esc)
           </button>
         </div>
       </div>

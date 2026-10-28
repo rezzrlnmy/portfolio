@@ -1,4 +1,4 @@
-# Portfolio — Reja Irawan Alam Syah (rezz)
+# Portfolio — Reza Irawan Alamsyah (rezz)
 
 Portfolio pribadi: developer JavaScript, Python, Go, C/C++, PAWN; game Godot; founder DarkSecretNetwork dan studio game RakyatId.
 

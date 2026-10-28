@@ -12,7 +12,7 @@ export function Footer() {
       <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-10 lg:px-16 xl:px-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="text-zinc-800 dark:text-zinc-200 font-medium">
-            Reja Irawan Alam Syah
+            Reza Irawan Alamsyah
           </div>
           <div className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-0.5">
             Developer & Founder — DarkSecretNetwork, RakyatId
@@ -26,7 +26,7 @@ export function Footer() {
             onClick={scrollToTop}
             className="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
           >
-            <span>Ke atas</span>
+            <span>Back to top</span>
             <ArrowUp className="w-3 h-3" />
           </button>
         </div>

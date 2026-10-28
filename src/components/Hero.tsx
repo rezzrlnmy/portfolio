@@ -23,7 +23,7 @@ export function Hero() {
     <section className="relative border-b border-zinc-200/60 pt-14 pb-14 md:pt-20 md:pb-20 dark:border-white/[0.05]">
       <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-10 lg:px-16 xl:px-20">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Kiri: Nama & Intro */}
+          {/* Left: Name & Intro */}
           <Reveal className="lg:col-span-8">
             <div className="mb-5">
               <span className="font-mono text-xs tracking-wide text-zinc-500 dark:text-zinc-400">
@@ -32,7 +32,7 @@ export function Hero() {
             </div>
 
             <h1 className="mb-5 text-[2rem] leading-[1.12] font-semibold tracking-tight text-zinc-950 sm:text-4xl md:text-5xl lg:text-6xl dark:text-zinc-50">
-              Reja Irawan Alam Syah
+              Reza Irawan Alamsyah
             </h1>
 
             <p className="mb-5 max-w-4xl font-serif text-lg leading-relaxed font-normal text-zinc-600 italic sm:text-xl md:text-2xl dark:text-zinc-300">
@@ -40,18 +40,18 @@ export function Hero() {
             </p>
 
             <p className="mb-8 max-w-2xl text-sm leading-relaxed text-zinc-500 sm:text-base dark:text-zinc-400">
-              Biasa dipanggil rezz. Siswa SMK kimia farmasi yang ngoding tiap
-              hari: game, aplikasi Android, tools, dan bahasa pemrograman
-              sendiri.
+              I&apos;m usually called rezz. A pharmaceutical chemistry
+              vocational school student who codes every day: games, Android
+              apps, tools, and a programming language of my own.
             </p>
 
-            {/* Aksi */}
+            {/* Actions */}
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="#work"
                 className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-xs font-medium text-zinc-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:bg-zinc-100 dark:text-zinc-950"
               >
-                <span>Lihat Project</span>
+                <span>View Projects</span>
                 <ArrowDownRight className="h-3.5 w-3.5 opacity-80" />
               </a>
 
@@ -59,7 +59,7 @@ export function Hero() {
                 href="#contact"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-4 py-2.5 text-xs text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-white/[0.08] dark:text-zinc-300 dark:hover:border-white/[0.14] dark:hover:text-zinc-100"
               >
-                <span>Kontak</span>
+                <span>Contact</span>
                 <ArrowRight className="h-3.5 w-3.5 opacity-60" />
               </a>
 
@@ -70,7 +70,7 @@ export function Hero() {
                 {copied ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-emerald-500" />
-                    <span className="text-emerald-600 dark:text-emerald-400">Email dicopy</span>
+                    <span className="text-emerald-600 dark:text-emerald-400">Email copied</span>
                   </>
                 ) : (
                   <>
@@ -82,7 +82,7 @@ export function Hero() {
             </div>
           </Reveal>
 
-          {/* Kanan: Kartu Profil */}
+          {/* Right: Profile Card */}
           <Reveal delay={90} className="lg:col-span-4">
             <div className="space-y-5 rounded-2xl border border-zinc-200/70 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-7 dark:border-white/[0.06] dark:bg-white/[0.02] dark:shadow-none dark:hover:shadow-none">
               <div className="flex items-center justify-between border-b border-zinc-200/50 pb-3.5 dark:border-white/[0.05]">
@@ -90,7 +90,7 @@ export function Hero() {
                   <span className="flex h-6 w-6 items-center justify-center rounded bg-zinc-900 font-mono text-[10px] text-white dark:bg-zinc-100 dark:text-zinc-950">
                     rz
                   </span>
-                  <span>Profil</span>
+                  <span>Profile</span>
                 </div>
                 <span className="rounded-full border border-emerald-500/20 bg-emerald-500/5 px-2 py-0.5 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
                   {profile.statusBadge}
@@ -99,7 +99,7 @@ export function Hero() {
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <span className="mb-1.5 block font-mono text-[11px] text-zinc-400">STACK UTAMA</span>
+                  <span className="mb-1.5 block font-mono text-[11px] text-zinc-400">MAIN STACK</span>
                   <div className="flex flex-wrap gap-1.5">
                     {["JavaScript", "Python", "Go", "C / C++", "PAWN", "Godot 4"].map((tech) => (
                       <span
@@ -113,10 +113,10 @@ export function Hero() {
                 </div>
 
                 <div>
-                  <span className="mb-1 block font-mono text-[11px] text-zinc-400">LAGI APA</span>
+                  <span className="mb-1 block font-mono text-[11px] text-zinc-400">CURRENTLY</span>
                   <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {profile.availability} — bahasa gapk, AI offline Rlnova,
-                    panel server GarudaPanel, dan game RakyatId.
+                    {profile.availability} — the gapk language, offline AI
+                    Rlnova, GarudaPanel server panel, and RakyatId games.
                   </p>
                 </div>
 
@@ -127,7 +127,7 @@ export function Hero() {
                     rel="noreferrer noopener"
                     className="inline-flex w-full items-center justify-between rounded-lg border border-zinc-200 px-3.5 py-2.5 text-xs text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-white/[0.08] dark:text-zinc-300 dark:hover:border-white/[0.14] dark:hover:bg-white/[0.03] dark:hover:text-zinc-100"
                   >
-                    <span>Chat di Telegram</span>
+                    <span>Chat on Telegram</span>
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
                   </a>
                 </div>
@@ -136,7 +136,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        {/* Statistik ringkas */}
+        {/* Quick stats */}
         <Reveal delay={120}>
           <div className="mt-14 grid grid-cols-2 gap-6 border-t border-zinc-200/60 pt-8 md:grid-cols-4 lg:gap-8 dark:border-white/[0.05]">
             {profile.metrics.map((metric) => (

@@ -14,13 +14,13 @@ export function ExperienceTimeline() {
         <Reveal>
           <div className="mb-10 md:mb-12">
             <div className="mb-2 font-mono text-xs text-zinc-400 dark:text-zinc-500">
-              03 / Pengalaman
+              03 / Experience
             </div>
             <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
-              Pengalaman
+              Experience
             </h2>
             <p className="mt-1 max-w-xl text-sm text-zinc-500 dark:text-zinc-400">
-              Apa yang dikerjakan dan di mana.
+              What I&apos;ve worked on and where.
             </p>
           </div>
         </Reveal>

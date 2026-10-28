@@ -11,9 +11,9 @@ interface ProjectSectionProps {
 }
 
 const CATEGORIES: { id: string; label: string }[] = [
-  { id: "all", label: "Semua" },
+  { id: "all", label: "All" },
   { id: "web", label: "Web & Backend" },
-  { id: "game", label: "Game" },
+  { id: "game", label: "Games" },
   { id: "mobile", label: "Mobile & Android" },
   { id: "tools", label: "Tools" },
 ];
@@ -41,20 +41,20 @@ export function ProjectSection({ initialProjects = [] }: ProjectSectionProps) {
           <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end md:mb-12">
             <div>
               <div className="mb-2 font-mono text-xs text-zinc-400 dark:text-zinc-500">
-                01 / Project
+                01 / Projects
               </div>
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
-                Project Unggulan
+                Featured Projects
               </h2>
               <p className="mt-1 max-w-lg text-sm text-zinc-500 dark:text-zinc-400">
-                Yang paling mewakili apa yang biasa saya kerjakan.
+                What best represents what I usually build.
               </p>
             </div>
 
             {/* Filter */}
             <div
               role="tablist"
-              aria-label="Filter project"
+              aria-label="Filter projects"
               className="flex flex-wrap items-center gap-1 self-start rounded-xl border border-zinc-200/50 bg-zinc-100/70 p-1 sm:self-auto dark:border-white/[0.06] dark:bg-white/[0.03]"
             >
               {CATEGORIES.map((cat) => (
@@ -76,11 +76,11 @@ export function ProjectSection({ initialProjects = [] }: ProjectSectionProps) {
           </div>
         </Reveal>
 
-        {/* Grid Project */}
+        {/* Project Grid */}
         {filteredProjects.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-zinc-200 p-12 text-center dark:border-white/[0.08]">
             <p className="font-mono text-xs text-zinc-400">
-              Belum ada project di kategori ini.
+              No projects in this category yet.
             </p>
           </div>
         ) : (
@@ -96,12 +96,12 @@ export function ProjectSection({ initialProjects = [] }: ProjectSectionProps) {
           </div>
         )}
 
-        {/* Arsip */}
+        {/* Archive */}
         {archiveProjects.length > 0 && (
           <Reveal delay={60}>
             <div className="mt-14 border-t border-zinc-100 pt-8 dark:border-white/[0.05]">
               <div className="mb-4 font-mono text-xs text-zinc-400 dark:text-zinc-500">
-                Arsip & lainnya
+                Archive & more
               </div>
               <div className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
                 {archiveProjects.map((project) => (
@@ -128,7 +128,7 @@ export function ProjectSection({ initialProjects = [] }: ProjectSectionProps) {
         )}
       </div>
 
-      {/* Modal Project */}
+      {/* Project Modal */}
       <ProjectModal
         project={activeModalProject}
         onClose={() => setActiveModalProject(null)}

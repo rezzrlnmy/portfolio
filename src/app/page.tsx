@@ -8,8 +8,8 @@ import { Footer } from "@/components/Footer";
 import type { Project } from "@/data/portfolioData";
 import projectsData from "@/data/projects.json";
 
-// Situs statis: daftar project dibaca dari projects.json saat build.
-// Tidak ada admin panel dan tidak ada API — edit file JSON-nya saja.
+// Static site: the project list is read from projects.json at build time.
+// No admin panel and no API — just edit the JSON file.
 const projects = projectsData as Project[];
 
 export default function Home() {

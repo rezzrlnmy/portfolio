@@ -7,10 +7,10 @@ import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import Link from "next/link";
 
 const NAV_LINKS = [
-  { label: "Project", href: "#work", id: "work" },
-  { label: "Tentang", href: "#about", id: "about" },
-  { label: "Pengalaman", href: "#experience", id: "experience" },
-  { label: "Kontak", href: "#contact", id: "contact" },
+  { label: "Projects", href: "#work", id: "work" },
+  { label: "About", href: "#about", id: "about" },
+  { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Contact", href: "#contact", id: "contact" },
 ];
 
 export function Header() {
@@ -87,7 +87,7 @@ export function Header() {
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-2.5"
-          aria-label="Kembali ke atas"
+          aria-label="Back to top"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 font-mono text-[11px] font-semibold text-white transition-transform duration-200 group-hover:-translate-y-0.5 dark:bg-zinc-100 dark:text-zinc-950">
             rz
@@ -101,7 +101,7 @@ export function Header() {
         </Link>
 
         {/* Nav desktop */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
           {NAV_LINKS.map((link) => {
             const active = activeSection === link.id;
             return (
@@ -125,18 +125,18 @@ export function Header() {
         <div className="flex items-center gap-2.5 sm:gap-3">
           <div className="hidden items-center gap-2 text-xs text-zinc-600 lg:flex dark:text-zinc-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span>Terbuka buat project</span>
+            <span>Open to projects</span>
           </div>
 
           <button
             onClick={copyEmail}
             className="hidden cursor-pointer items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 py-1 text-xs text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 sm:inline-flex dark:border-white/10 dark:bg-transparent dark:text-zinc-300 dark:hover:border-white/20 dark:hover:text-zinc-100"
-            title="Copy email ke clipboard"
+            title="Copy email to clipboard"
           >
             {copied ? (
               <>
                 <Check className="h-3 w-3 text-emerald-500" />
-                <span className="font-medium text-emerald-600 dark:text-emerald-400">Tercopy</span>
+                <span className="font-medium text-emerald-600 dark:text-emerald-400">Copied</span>
               </>
             ) : (
               <span>Email</span>
@@ -150,7 +150,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-expanded={mobileMenuOpen}
             aria-controls="menu-mobile"
-            aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             className="rounded-md p-2 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 md:hidden dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -166,9 +166,9 @@ export function Header() {
         >
           <div className="mb-2 flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span>Terbuka buat kolaborasi</span>
+            <span>Open to collaboration</span>
           </div>
-          <nav aria-label="Navigasi mobile" className="flex flex-col">
+          <nav aria-label="Mobile navigation" className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -188,7 +188,7 @@ export function Header() {
             onClick={copyEmail}
             className="mt-3 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-zinc-300 py-2 text-xs text-zinc-700 transition-colors hover:border-zinc-400 dark:border-white/10 dark:text-zinc-300 dark:hover:border-white/20"
           >
-            {copied ? "Email dicopy" : "Copy alamat email"}
+            {copied ? "Email copied" : "Copy email address"}
           </button>
         </div>
       )}

@@ -16,13 +16,13 @@ export function AboutSection() {
         <Reveal>
           <div className="mb-10 md:mb-12">
             <div className="mb-2 font-mono text-xs text-zinc-400 dark:text-zinc-500">
-              02 / Tentang
+              02 / About
             </div>
             <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
-              Tentang & Keahlian
+              About & Skills
             </h2>
             <p className="mt-1 max-w-xl text-sm text-zinc-500 dark:text-zinc-400">
-              Siapa saya dan apa yang biasa saya kerjakan.
+              Who I am and what I usually build.
             </p>
           </div>
         </Reveal>
@@ -35,9 +35,9 @@ export function AboutSection() {
                 {profile.manifesto}
               </p>
               <p className="max-w-2xl text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-                Di sini saya kumpulkan hasil kerja: aplikasi, game, tools, dan
-                eksperimen. Semua project di halaman ini nyata dan bisa diakses
-                kalau ada linknya.
+                This is where I collect my work: apps, games, tools, and
+                experiments. Every project on this page is real and can be
+                accessed if it has a link.
               </p>
             </div>
 

@@ -18,16 +18,16 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
-// Set tema SEBELUM paint pertama, supaya tidak ada flash mode gelap
-// saat pengguna sebelumnya memilih mode terang.
+// Set the theme BEFORE the first paint, so there is no dark-mode flash
+// when the user previously chose light mode.
 const themeScript = `(function(){try{var t=localStorage.getItem('rezz_theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.classList.add('dark');}})();`;
 
 export const metadata: Metadata = {
-  title: "Reja Irawan Alam Syah (rezz) — Developer & Founder",
+  title: "Reza Irawan Alamsyah (rezz) — Developer & Founder",
   description:
-    "Portfolio Reja Irawan Alam Syah: developer JavaScript, Python, Go, C++, PAWN; game Godot; founder DarkSecretNetwork dan RakyatId.",
+    "Portfolio of Reza Irawan Alamsyah: JavaScript, Python, Go, C++, and PAWN developer; Godot game developer; founder of DarkSecretNetwork and RakyatId.",
   keywords: [
-    "Reja Irawan Alam Syah",
+    "Reza Irawan Alamsyah",
     "rezz",
     "rezzylrn",
     "RakyatId",
@@ -38,11 +38,11 @@ export const metadata: Metadata = {
     "Node.js",
     "Game Developer",
   ],
-  authors: [{ name: "Reja Irawan Alam Syah" }],
+  authors: [{ name: "Reza Irawan Alamsyah" }],
   openGraph: {
-    title: "Reja Irawan Alam Syah (rezz) — Developer & Founder",
+    title: "Reza Irawan Alamsyah (rezz) — Developer & Founder",
     description:
-      "Developer JavaScript, Python, Go, C++, PAWN dan Godot. Founder DarkSecretNetwork dan studio game RakyatId.",
+      "JavaScript, Python, Go, C++, and PAWN developer, and Godot game developer. Founder of DarkSecretNetwork and the RakyatId game studio.",
     type: "website",
   },
 };

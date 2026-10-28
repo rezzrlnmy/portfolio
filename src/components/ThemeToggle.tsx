@@ -8,9 +8,9 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Sumber kebenaran = class di <html>, yang sudah diset script
-    // di layout sebelum paint pertama (termasuk pilihan tersimpan
-    // dan preferensi sistem). Jangan menebak dari state awal.
+    // Source of truth = the class on <html>, already set by the script
+    // in the layout before the first paint (including the saved choice
+    // and the system preference). Don't guess from the initial state.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     setTheme(
@@ -38,7 +38,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      aria-label={theme === "dark" ? "Ubah ke mode terang" : "Ubah ke mode gelap"}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={theme === "light"}
       className="group flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/20 dark:hover:text-zinc-50"
     >

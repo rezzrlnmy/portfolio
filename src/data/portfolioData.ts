@@ -19,7 +19,7 @@ export interface Project {
   year: string;
   summary: string;
   role: string;
-  /** Status jujur, mis. "Aktif dikembangkan". Kosong = tidak ditampilkan. */
+  /** Honest status, e.g. "In active development". Empty = not shown. */
   status?: string;
   impact: ProjectImpact[];
   stack: string[];
@@ -53,13 +53,13 @@ export interface TechnicalSkillGroup {
 
 export const PORTFOLIO_DATA = {
   profile: {
-    name: "Reja Irawan Alam Syah",
+    name: "Reza Irawan Alamsyah",
     shortName: "rezz",
     title: "Developer & Founder",
     descriptor:
-      "Suka bikin aplikasi, game, dan tools — dari bahasa pemrograman sendiri sampai AI yang jalan offline di HP",
-    availability: "Terbuka buat kolaborasi project",
-    statusBadge: "TERBUKA UNTUK KOLABORASI",
+      "I like building apps, games, and tools — from my own programming language to AI that runs offline on a phone",
+    availability: "Open to project collaboration",
+    statusBadge: "OPEN TO COLLABORATION",
     timezone: "Asia/Jakarta (WIB)",
     location: "Banten, Indonesia",
     email: "rezzstck@gmail.com",
@@ -68,112 +68,112 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/rezzylrn",
     website: "https://rln.web.id",
     metrics: [
-      { label: "Tahun ngoding", value: "4+" },
-      { label: "Project ditampilkan", value: "11" },
-      { label: "Bahasa dipakai", value: "7" },
+      { label: "Years coding", value: "4+" },
+      { label: "Projects shown", value: "11" },
+      { label: "Languages used", value: "7" },
       { label: "Studio", value: "RakyatId" },
     ],
     manifesto:
-      "Siswa SMK kimia farmasi yang lebih banyak ngoding daripada ngoperasiin lab. Bikin game dengan Godot, tools dengan Node.js, Python, dan Go, sampai bikin bahasa pemrograman sendiri. Sekarang lagi fokus ke AI offline di Android dan panel manajemen server. Founder DarkSecretNetwork (jasa IT) dan studio game RakyatId.",
+      "A pharmaceutical chemistry vocational school student who spends more time coding than working in a lab. I build games with Godot, tools with Node.js, Python, and Go, and even my own programming language. Right now I'm focused on offline AI on Android and a server management panel. Founder of DarkSecretNetwork (IT services) and the RakyatId game studio.",
   },
 
   skills: [
     {
-      category: "Bahasa & Tools",
+      category: "Languages & Tools",
       description:
-        "Bahasa pemrograman yang dipakai sehari-hari untuk project pribadi.",
+        "Programming languages I use day to day for personal projects.",
       items: [
-        { name: "JavaScript / TypeScript", level: "Advanced", note: "Node.js, Express.js, bot Discord, backend REST" },
-        { name: "Python", level: "Production", note: "Otomasi, scraping, script server, tooling harian" },
-        { name: "Go", level: "Production", note: "Compiler gapk, backend GarudaPanel" },
-        { name: "C / C++", level: "Production", note: "Optimasi native Android, low-level programming" },
-        { name: "PAWN", level: "Advanced", note: "Scripting game server SA-MP / open.mp" },
-        { name: "GDScript", level: "Production", note: "Game 2D & 3D dengan Godot 4" },
+        { name: "JavaScript / TypeScript", level: "Advanced", note: "Node.js, Express.js, Discord bots, REST backends" },
+        { name: "Python", level: "Production", note: "Automation, scraping, server scripts, daily tooling" },
+        { name: "Go", level: "Production", note: "gapk compiler, GarudaPanel backend" },
+        { name: "C / C++", level: "Production", note: "Native Android optimization, low-level programming" },
+        { name: "PAWN", level: "Advanced", note: "SA-MP / open.mp game server scripting" },
+        { name: "GDScript", level: "Production", note: "2D & 3D games with Godot 4" },
       ],
     },
     {
       category: "Game & Mobile",
       description:
-        "Bikin game dan aplikasi mobile, dari prototipe sampai jadi APK.",
+        "Building games and mobile apps, from prototype to APK.",
       items: [
-        { name: "Godot 4", level: "Advanced", note: "Game horror 3D, fighting 2D, eksperimen 3D" },
-        { name: "Android Native", level: "Production", note: "Build APK manual (aapt2, d8, apksigner), ML Kit" },
-        { name: "Flutter & Kotlin Compose", level: "Core", note: "Target output compiler gapk" },
-        { name: "On-device AI", level: "Core", note: "TTS sherpa-onnx, model GGUF via llama.cpp" },
+        { name: "Godot 4", level: "Advanced", note: "3D horror games, 2D fighting, 3D experiments" },
+        { name: "Android Native", level: "Production", note: "Manual APK builds (aapt2, d8, apksigner), ML Kit" },
+        { name: "Flutter & Kotlin Compose", level: "Core", note: "gapk compiler output targets" },
+        { name: "On-device AI", level: "Core", note: "sherpa-onnx TTS, GGUF models via llama.cpp" },
       ],
     },
     {
       category: "Web & Backend",
-      description: "Backend sederhana yang jalan dengan baik dan murah di-hosting.",
+      description: "Simple backends that work well and are cheap to host.",
       items: [
-        { name: "Express.js", level: "Advanced", note: "REST API, toko online, backend portal belajar" },
-        { name: "Next.js & React", level: "Production", note: "Website portfolio, portal belajar, situs gapk" },
-        { name: "SQLite / better-sqlite3", level: "Production", note: "Database lokal untuk app kecil-menengah" },
-        { name: "Linux & Deployment", level: "Advanced", note: "Server management, scripting, deploy Vercel" },
-        { name: "PHP & HTMX", level: "Core", note: "Frontend server-rendered GarudaPanel" },
+        { name: "Express.js", level: "Advanced", note: "REST APIs, online store, learning portal backend" },
+        { name: "Next.js & React", level: "Production", note: "Portfolio website, learning portal, gapk site" },
+        { name: "SQLite / better-sqlite3", level: "Production", note: "Local database for small to medium apps" },
+        { name: "Linux & Deployment", level: "Advanced", note: "Server management, scripting, Vercel deploys" },
+        { name: "PHP & HTMX", level: "Core", note: "Server-rendered GarudaPanel frontend" },
       ],
     },
   ] as TechnicalSkillGroup[],
 
   experience: [
     {
-      period: "2025 - Sekarang",
+      period: "2025 - Present",
       role: "Independent Developer",
       organization: "gapk · Rlnova · GarudaPanel",
-      type: "Project pribadi",
+      type: "Personal projects",
       location: "Indonesia",
       description:
-        "Project-project utama yang dikerjakan sendiri: bahasa pemrograman, AI offline, dan panel manajemen server.",
+        "The main projects I build on my own: a programming language, offline AI, and a server management panel.",
       accomplishments: [
-        "gapk v0.3.0 — bahasa deklaratif ala-Go, repo publik (MIT), situs live",
-        "Rlnova — aplikasi AI offline untuk Android (TTS + model GGUF)",
-        "GarudaPanel — panel manajemen server: backend Go, frontend PHP",
+        "gapk v0.3.0 — a declarative Go-like language, public repo (MIT), live site",
+        "Rlnova — an offline AI app for Android (TTS + GGUF model)",
+        "GarudaPanel — a server management panel: Go backend, PHP frontend",
       ],
       technologies: ["Go", "Kotlin", "PHP", "Next.js", "llama.cpp"],
     },
     {
-      period: "2024 - Sekarang",
+      period: "2024 - Present",
       role: "Founder",
       organization: "DarkSecretNetwork",
-      type: "Jasa IT",
+      type: "IT services",
       location: "Indonesia",
       description:
-        "Mendirikan DarkSecretNetwork, jasa IT kecil-kecilan: bikinin website, tools, dan bot Discord buat yang butuh.",
+        "I founded DarkSecretNetwork, a small IT services outfit: building websites, tools, and Discord bots for people who need them.",
       accomplishments: [
-        "Bikin dan jalankan DarkSecretNetwork Store (tokonya)",
-        "Bot Discord penampung saran update (DarkSecretAsistent#1491)",
-        "Terima request bikin tools dan bot Discord",
+        "Built and run the DarkSecretNetwork Store",
+        "Discord bot for collecting update suggestions (DarkSecretAsistent#1491)",
+        "Take requests for tools and Discord bots",
       ],
       technologies: ["Node.js", "Express.js", "Discord.js", "SQLite"],
     },
     {
-      period: "2023 - Sekarang",
+      period: "2023 - Present",
       role: "Game Developer",
       organization: "RakyatId",
-      type: "Studio game",
+      type: "Game studio",
       location: "Indonesia",
       description:
-        "Studio game kecil milik sendiri, fokus bikin game Android dengan Godot 4: game horror 3D, fighting 2D, dan eksperimen lainnya.",
+        "My own small game studio, focused on Android games with Godot 4: 3D horror games, 2D fighting, and other experiments.",
       accomplishments: [
-        "SEPI / PULANG — horror 3D first-person untuk Android",
-        "Teror Malam — game horror 3D ala Slender",
-        "Konoha Fighter — game fighting 2D",
-        "Fix download SA-MP Mobile Launcher: foreground service + resume (Build v29)",
+        "SEPI / PULANG — a first-person 3D horror game for Android",
+        "Teror Malam — a Slender-style 3D horror game",
+        "Konoha Fighter — a 2D fighting game",
+        "Fixed SA-MP Mobile Launcher downloads: foreground service + resume (Build v29)",
       ],
       technologies: ["Godot 4", "GDScript", "Android", "C++"],
     },
     {
-      period: "2023 - Sekarang",
-      role: "Siswa SMK",
+      period: "2023 - Present",
+      role: "Vocational School Student",
       organization: "SMK Islam Bintang Cendekia",
-      type: "Sekolah",
+      type: "School",
       location: "Banten, Indonesia",
       description:
-        "Kelas 11, jurusan kimia farmasi. Di luar jam sekolah, self-taught belajar programming dan bikin project sendiri.",
+        "Grade 11, pharmaceutical chemistry. Outside school hours, self-taught programming and personal projects.",
       accomplishments: [
-        "Belajar programming otodidak sejak SMP",
-        "Bikin bahasa pemrograman sendiri (gapk)",
-        "Gabungkan ilmu sekolah dengan programming lewat SmartMedika dan Anatomi Explode",
+        "Self-taught programming since middle school",
+        "Built my own programming language (gapk)",
+        "Combined school subjects with programming through SmartMedika and Anatomi Explode",
       ],
       technologies: ["JavaScript", "Python", "Go", "C", "C++", "PAWN"],
     },

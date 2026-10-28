@@ -3,18 +3,18 @@
     "category": "tools",
     "featured": true,
     "highlights": [
-      "Transpiler .gapk ke Flutter dan Kotlin Compose",
-      "Validasi semantik dan 35 test otomatis",
-      "CLI, situs dokumentasi, dan landing page sendiri"
+      "Transpiles .gapk to Flutter and Kotlin Compose",
+      "Semantic validation and 35 automated tests",
+      "CLI, docs site, and landing page of its own"
     ],
     "id": "gapk",
     "impact": [
       {
-        "label": "Referensi widget",
-        "value": "45 widget"
+        "label": "Widget reference",
+        "value": "45 widgets"
       },
       {
-        "label": "Versi",
+        "label": "Version",
         "value": "v0.3.0"
       }
     ],
@@ -30,8 +30,8 @@
       "Flutter",
       "Kotlin Compose"
     ],
-    "subtitle": "Bahasa deklaratif ala-Go untuk UI mobile",
-    "summary": "Bahasa buatan sendiri: tulis UI deklaratif di file .gapk, compiler-nya transpile ke Flutter atau Kotlin Compose, hasil akhirnya APK. Repo publik, lisensi MIT.",
+    "subtitle": "A declarative Go-like language for mobile UI",
+    "summary": "My own language: write declarative UI in a .gapk file, and its compiler transpiles it to Flutter or Kotlin Compose, ending up as an APK. Public repo, MIT license.",
     "title": "gapk",
     "year": "2025 - 2026"
   },
@@ -39,9 +39,9 @@
     "category": "mobile",
     "featured": true,
     "highlights": [
-      "TTS offline dengan sherpa-onnx",
-      "Model Qwen2.5 1.5B dalam format GGUF via llama.cpp",
-      "Build native Android NDK, tanpa dependensi server"
+      "Offline TTS with sherpa-onnx",
+      "Qwen2.5 1.5B model in GGUF format via llama.cpp",
+      "Native Android NDK build, no server dependency"
     ],
     "id": "rlnova",
     "impact": [],
@@ -56,9 +56,9 @@
       "sherpa-onnx",
       "llama.cpp"
     ],
-    "status": "Aktif dikembangkan",
-    "subtitle": "Aplikasi AI offline untuk Android",
-    "summary": "Aplikasi AI yang jalan sepenuhnya offline di HP: chat dengan model lokal dan text-to-speech tanpa server.",
+    "status": "In active development",
+    "subtitle": "Offline AI app for Android",
+    "summary": "An AI app that runs fully offline on a phone: chat with a local model and text-to-speech, no server needed.",
     "title": "Rlnova",
     "year": "2025 - 2026"
   },
@@ -66,9 +66,9 @@
     "category": "web",
     "featured": true,
     "highlights": [
-      "Backend API dan daemon dalam satu binary Go",
-      "Frontend server-rendered PHP + HTMX, tanpa framework JS berat",
-      "Milestone 1 sampai 5 selesai, MVP lengkap"
+      "API backend and daemon in a single Go binary",
+      "Server-rendered PHP + HTMX frontend, no heavy JS framework",
+      "Milestones 1 to 5 done, MVP complete"
     ],
     "id": "garudapanel",
     "impact": [],
@@ -83,9 +83,9 @@
       "HTMX",
       "SQLite"
     ],
-    "status": "Aktif dikembangkan",
-    "subtitle": "Panel manajemen server",
-    "summary": "Panel buat ngatur server: backend Go, frontend PHP yang di-embed ke binary. Login, dashboard, detail server, dan admin.",
+    "status": "In active development",
+    "subtitle": "Server management panel",
+    "summary": "A panel for managing servers: a Go backend with a PHP frontend embedded into the binary. Login, dashboard, server details, and admin.",
     "title": "GarudaPanel",
     "year": "2025 - 2026"
   },
@@ -93,8 +93,8 @@
     "category": "mobile",
     "featured": true,
     "highlights": [
-      "Konten diketik dan di-upload, bukan foto",
-      "Backend API live terpisah dari aplikasinya"
+      "Content is typed and uploaded, not photos",
+      "Live backend API, separate from the app"
     ],
     "id": "smartmedika-portal",
     "impact": [],
@@ -108,8 +108,8 @@
       "gapk",
       "Backend API"
     ],
-    "subtitle": "Portal belajar Android untuk SMK kesehatan",
-    "summary": "Portal belajar berbasis Android untuk SMK jurusan kesehatan (farmasi). Materi dan latihan dibungkus aplikasi biar gampang diakses siswa.",
+    "subtitle": "Android learning portal for health vocational schools",
+    "summary": "An Android-based learning portal for health vocational school (pharmacy) students. Materials and exercises are wrapped in an app so students can access them easily.",
     "title": "SmartMedika Portal",
     "year": "2025 - 2026"
   },
@@ -117,8 +117,8 @@
     "category": "web",
     "featured": true,
     "highlights": [
-      "Checkout QRIS, transfer, dan e-wallet dengan nominal unik",
-      "Upload bukti bayar dan verifikasi manual"
+      "QRIS, bank transfer, and e-wallet checkout with unique amounts",
+      "Payment proof upload and manual verification"
     ],
     "id": "dsn-store",
     "impact": [],
@@ -133,8 +133,8 @@
       "EJS",
       "Node.js"
     ],
-    "subtitle": "Toko online Express + SQLite",
-    "summary": "Toko online buat produk DarkSecretNetwork (jasa IT). Backend Express dengan SQLite, render pakai EJS.",
+    "subtitle": "Online store built with Express + SQLite",
+    "summary": "An online store for DarkSecretNetwork (IT services) products. Express backend with SQLite, rendered with EJS.",
     "title": "DarkSecretNetwork Store",
     "year": "2025 - 2026"
   },
@@ -142,13 +142,13 @@
     "category": "web",
     "featured": true,
     "highlights": [
-      "Viewer orbit, zoom, dan exploded view per bagian tubuh",
-      "Kuis latihan per materi"
+      "Orbit, zoom, and exploded view per body part",
+      "Practice quiz per topic"
     ],
     "id": "anatomi-explode",
     "impact": [
       {
-        "label": "Model 3D",
+        "label": "3D models",
         "value": "13 GLB"
       }
     ],
@@ -162,8 +162,8 @@
       "Three.js",
       "GLB"
     ],
-    "subtitle": "Website edukasi anatomi 3D",
-    "summary": "Website edukasi anatomi 3D: 13 model GLB dengan viewer orbit/zoom plus kuis latihan. Belajar biologi jadi lebih interaktif.",
+    "subtitle": "3D anatomy education website",
+    "summary": "A 3D anatomy education website: 13 GLB models with an orbit/zoom viewer plus practice quizzes. Learning biology becomes more interactive.",
     "title": "Anatomi Explode",
     "year": "2025 - 2026"
   },
@@ -171,8 +171,8 @@
     "category": "game",
     "featured": true,
     "highlights": [
-      "Horor kesedihan tanpa jumpscare",
-      "3 babak, 5 Pecahan Memori, 3 ending"
+      "Horror about sadness, no jumpscares",
+      "3 chapters, 5 Memory Fragments, 3 endings"
     ],
     "id": "sepi-pulang",
     "impact": [],
@@ -186,8 +186,8 @@
       "Android",
       "3D"
     ],
-    "subtitle": "Game horror 3D first-person Android",
-    "summary": "Game horror 3D first-person (Godot 4.7.2) untuk Android. Horor atmosfer tanpa jumpscare: tegang dari suasana dan suara.",
+    "subtitle": "First-person 3D horror game for Android",
+    "summary": "A first-person 3D horror game (Godot 4.7.2) for Android. Atmospheric horror without jumpscares: tension from ambience and sound.",
     "title": "SEPI / PULANG",
     "year": "2025 - 2026"
   },
@@ -195,8 +195,8 @@
     "category": "mobile",
     "featured": true,
     "highlights": [
-      "Foreground service untuk download di background",
-      "Resume download dan retry otomatis",
+      "Foreground service for background downloads",
+      "Download resume and automatic retry",
       "Build v29"
     ],
     "id": "samp-mobile-launcher",
@@ -212,8 +212,8 @@
       "C++",
       "SA-MP"
     ],
-    "subtitle": "Launcher SA-MP Android 0.3.DL",
-    "summary": "Launcher buat main SA-MP 0.3.DL langsung dari Android. Perbaikan terbaru: download data game tetap jalan walau aplikasi ditutup, dengan resume otomatis.",
+    "subtitle": "SA-MP Android 0.3.DL launcher",
+    "summary": "A launcher for playing SA-MP 0.3.DL straight from Android. Latest fix: game data downloads keep running even when the app is closed, with automatic resume.",
     "title": "SA-MP Mobile Launcher",
     "year": "2025 - 2026"
   },
@@ -232,8 +232,8 @@
       "Godot",
       "2D"
     ],
-    "subtitle": "Game fighting 2D (Godot)",
-    "summary": "Game fighting 2D bertema Konoha, dibuat dengan Godot. Setiap karakter punya ultimate unik, kontrol ala tombol PlayStation.",
+    "subtitle": "2D fighting game (Godot)",
+    "summary": "A Konoha-themed 2D fighting game built with Godot. Every character has a unique ultimate, with PlayStation-style button controls.",
     "title": "Konoha Fighter",
     "year": "2025 - 2026"
   },
@@ -253,8 +253,8 @@
       "Android",
       "3D"
     ],
-    "subtitle": "Game horror 3D Android ala Slender",
-    "summary": "Game horror 3D untuk Android dengan mekanik ala Slender: kumpulkan item sambil dikejar.",
+    "subtitle": "Slender-style 3D horror game for Android",
+    "summary": "A 3D horror game for Android with Slender-style mechanics: collect items while being chased.",
     "title": "Teror Malam",
     "year": "2025 - 2026"
   },
@@ -274,8 +274,8 @@
       "Video",
       "Otomasi"
     ],
-    "subtitle": "Video horor dan misteri harian",
-    "summary": "Channel YouTube shorts horor dan misteri berbahasa Indonesia, produksi harian dengan pipeline otomatis. Format terbaru: VIRAL HARI INI, klip nyata dipadukan narasi dan analisis.",
+    "subtitle": "Daily horror and mystery videos",
+    "summary": "A YouTube channel for daily Indonesian-language horror and mystery shorts, produced with an automated pipeline. Latest format: VIRAL HARI INI — real clips combined with narration and analysis.",
     "title": "Channel YouTube Gracious!",
     "year": "2025 - 2026"
   }
